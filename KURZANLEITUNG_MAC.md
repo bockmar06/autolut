@@ -55,7 +55,17 @@ bash run_mac.sh foto.png --cpu-only
 
 ---
 
-## 3. Teiltransparenz (RGBA) & Dual-Pass (Vordergrund / Hintergrund)
+## 3. Teiltransparenz (RGBA) als Wichtigkeits-Regler & Dual-Pass
+
+Der Alpha-Kanal dient in AutoLUT v4 nicht nur für Freisteller, sondern als **stufenloser Wichtigkeits-Regler (`0.0` bis `1.0`)** für die Color Correction:
+- **`alpha = 1.0`:** volle Priorität für Weißabgleich, Belichtung und Hauttöne.
+- **`0.0 < alpha < 1.0` (halbtransparent):** geringere Gewichtung — der Vordergrund führt die Korrektur, der Hintergrund bleibt aber leicht im Blick, sodass das Gesamtbild **stimmig zusammenhält** und nicht auseinanderdriftet.
+- **`alpha = 0.0`:** strikt **0,0 Einfluss** auf die LUT (egal wie stark eingefärbt).
+
+**Empfohlene Workflows:**
+- **Single-Pass mit Motiv-Fokus (`FG = 1.0`, `BG = 0.25–0.50`):** Hintergrund halbtransparent machen, damit eine einzelne globale LUT primär auf das Hauptmotiv abgestimmt wird.
+- **Mixed-Lighting Dual-Pass (`FG 1.0 / BG 0.20` + `BG 1.0 / FG 0.45–0.60`):** unterschiedliche Lichtquellen und Farbstiche getrennt korrigieren, aber über die halbtransparente Kopplung harmonisch im selben Bild halten.
+- **Freisteller & Störbereiche (`alpha = 0.0`):** transparente Hintergründe, LED-Wände, Bildschirme oder schwarze Ränder komplett aus der Berechnung ausblenden.
 
 ### A) Einzelbild mit Alpha-Kanal (RGBA)
 PNG/TIFF/WebP mit Alpha-Kanal wird automatisch erkannt:
@@ -85,7 +95,7 @@ Optionale Feinsteuerung: `--bg-weight 0.20` (Hintergrund-Kontext in Pass 1) und 
 
 ## 4. `.cube`-LUTs direkt verwenden
 
-AutoLUT v4 liefert **neutrale, ausgeglichene Color Correction**. Kreative Filmlooks sind ein separater optionaler Schritt danach.
+AutoLUT v4 liefert **neutrale, ausgeglichene Color Correction** — einschließlich flacher **Log-Kurven** wie **S-Log3**, **C-Log**, **V-Log**, **D-Log** oder **Apple Log** (über die kombinierte `1D`-Tonkurve + `65³`-`3D`-LUT). Kreative Filmlooks sind ein separater optionaler Schritt danach.
 
 - **DaVinci Resolve:** Project Settings → Color Management → Open LUT Folder → `*.cube` hineinkopieren → auf Node ziehen.
 - **Final Cut Pro:** Effekt *„Benutzerdefinierte LUT“* (Custom LUT) auf Clip ziehen → `*.cube` auswählen.

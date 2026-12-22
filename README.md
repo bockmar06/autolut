@@ -49,11 +49,36 @@ Traditional automatic photo tools either apply crude global stretches or rewrite
 
 ![AutoLUT v4 RGBA Transparency and Dual-Pass Layer Grading](assets/fig_autolut_alpha_dualpass.jpg)
 
+## Alpha as an Importance Weight: Semi-Transparency & Recommended Workflows
+
+In AutoLUT v4, the alpha channel is **not just a binary cutout mask** — it works as a **continuous importance weight (`0.0` to `1.0`)** that tells the Color Correction algorithm how strongly each region should influence the predicted LUT:
+
+- **`alpha = 1.0` (Full Priority):** Drives white balance, exposure, and skin tone neutrality at full weight.
+- **`0.0 < alpha < 1.0` (Semi-Transparent Context):** Reduced importance. The model prioritizes the opaque region while still keeping semi-transparent areas softly in view — so foreground and background stay **visually cohesive** instead of drifting apart.
+- **`alpha = 0.0` (Completely Ignored):** Strictly zero influence on the LUT — ideal for transparent cutouts, black letterbox bars, or heavily tinted backdrops that must never skew the color correction.
+
+### Why This Solves Mixed-Lighting Scenes
+
+When foreground and background are lit by different light sources with different color casts (e.g., warm indoor tungsten on a person vs. cool daylight or colored stage light behind them), grading both completely independently can make the subject look pasted in. Giving each pass a **semi-transparent glimpse of the other layer** lets AutoLUT v4 neutralize each cast while keeping both layers anchored to one believable image.
+
+### Recommended Practical Workflows
+
+| Workflow | Alpha Setup | Best For |
+| :--- | :--- | :--- |
+| **1. Single-Pass Subject Priority** | `FG = 1.0`, `BG = 0.25–0.50` | Making a distracting background half-transparent so the subject steers a single global LUT without being hijacked by bright windows or colored walls. |
+| **2. Mixed-Lighting Dual-Pass** | Pass 1: `FG = 1.0 / BG = 0.20`<br>Pass 2: `BG = 1.0 / FG = 0.45–0.60` | Separate light sources and color casts in FG vs. BG, blended smoothly across a soft mask so the scene stays unified *(used in production by Nuthead AI for Pictures)*. |
+| **3. Cutouts & Composites** | `Subject = 1.0`, `Outside = 0.0` | Zero background bleed on transparent PNG/TIFF/WebP assets. Original alpha is preserved intact in the 16-bit RGBA output. |
+| **4. Ignoring Distracting Regions** | `Problem area = 0.0` (or low) | Masking out LED walls, bright screens, stage spotlights, or borders so they cannot pull white balance away from natural neutrality. |
+
 ### Why a 1000 px Preview Is Enough
 
 Because AutoLUT v4 applies a continuous color mapping rather than regenerating pixels, every single detail of a 24 MP, 33 MP, or 61 MP RAW image remains untouched. Even better: the predicted `.cube` file is portable across DaVinci Resolve, Final Cut Pro, Lightroom, Photoshop, and FFmpeg.
 
 ![Why a 1000 px Preview Preserves 100% of Full-Res Detail](assets/fig_autolut_preview_1000px.jpg)
+
+### Log Curves & Video Footage (S-Log3, C-Log, V-Log, D-Log, Apple Log)
+
+Because AutoLUT v4 combines a per-channel `1D` tone curve with a full `65³` `3D` `.cube` LUT, it can also correct **flat, Log-encoded video frames and stills** — such as Sony **S-Log3**, Canon **C-Log**, Panasonic **V-Log**, DJI **D-Log**, or **Apple Log** — directly into neutral, balanced Color Correction. Drop the generated `.cube` straight onto a node or clip in **DaVinci Resolve**, **Final Cut Pro** *(as used in Nuthead AI's FCP Color Correction Beta)*, **Premiere Pro**, or **FFmpeg**. Creative film looks can then be applied as a separate optional step on top.
 
 > **Best results on RAW photos:** When working with camera RAW files, prepare the linear basis, soft foreground/background mattes, and sensor-aware pre-LUT denoising first so color noise is never amplified by a LUT. See **[Nuthead AI for Pictures](https://github.com/bockmar06/nuthead-ai-for-pictures)** for the complete production pipeline.
 
