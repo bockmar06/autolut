@@ -1,0 +1,56 @@
+# AutoLUT — Visible Attribution License (Version 1.0)
+
+Copyright © 2026 Mario Bock (https://bewegtbild-bock.de)
+All rights reserved except as expressly granted below.
+
+*(Original German license text — authoritative version below)*
+
+---
+
+## AutoLUT Sichtbare-Namensnennung-Lizenz (Version 1.0)
+
+Copyright © 2026 Mario Bock (https://bewegtbild-bock.de)
+Alle Rechte vorbehalten, soweit nachstehend nicht ausdrücklich eingeräumt.
+
+### 1. Gegenstand der Lizenz („das Werk“)
+Diese Lizenz gilt für die Software, Skripte, Modell-Architektur-Erweiterungen, Export-Artefakte und trainierten Modellgewichte von **AutoLUT** („das Werk“), soweit sie nicht als Drittanbieter-Komponenten in der beiliegenden Datei `THIRD_PARTY_NOTICES.txt` gesondert ausgewiesen sind. Die Bedingungen der in `THIRD_PARTY_NOTICES.txt` genannten Lizenzen (insbesondere Apache-2.0 für die enthaltenen `DINOv2`-Komponenten) bleiben unberührt und sind zusätzlich einzuhalten.
+
+### 2. Erlaubte Nutzung (Privat & Kommerziell)
+Unter der zwingenden Voraussetzung, dass **alle** Bedingungen der Abschnitte 3 bis 6 eingehalten werden, gewährt Mario Bock („der Urheber“) hiermit eine weltweite, unentgeltliche, nicht-exklusive, widerrufbare Lizenz zur:
+- **privaten und kommerziellen Nutzung** des Werks;
+- **Einbindung und Auslieferung** des unveränderten Werks (einschließlich der ONNX-/CoreML-Modelle und Laufzeit-Skripte) in eigene Softwareprodukte, Apps, Plugins, Web-Dienste und Produktions-Workflows;
+- **uneingeschränkten kommerziellen Nutzung der erzeugten Ausgaben** (erstellte `.cube`-3D-LUT-Dateien sowie farbkorrigierte Fotos und Videos gehören vollständig dem jeweiligen Anwender und unterliegen keinen Einschränkungen aus dieser Lizenz).
+
+### 3. Pflicht zur sichtbaren Namensnennung direkt am Ausführungsort (Kernbedingung)
+Jede Nutzung oder Einbindung des Werks in ein Programm, Plugin, Skript oder einen Dienst setzt zwingend voraus, dass **der Urheber für den Endanwender, der den Algorithmus ausführt, klar sichtbar und unmittelbar an der Stelle der Ausführung genannt wird**.
+
+Eine Nennung ausschließlich in einer versteckten Datei (`README`, `LICENSE`, `Über/About`-Fenster, Fußzeile auf einer Unterseite oder im Quellcode) **genügt ausdrücklich nicht**.
+
+Konkret gilt je nach Anwendungsart:
+- **Desktop-App / Foto- oder Video-Editor / Plugin (z. B. macOS, Windows, DaVinci, Lightroom, Photoshop):** Sichtbarer, gut lesbarer Hinweis direkt in dem Bedienfeld, Dialog, Panel, Preset-Bereich oder Effekt-Inspektor, in dem der Anwender die AutoLUT-Funktion auslöst oder anwendet (z. B. *„Color correction with AutoLUT by Mario Bock“* bzw. *„Farbkorrektur mit AutoLUT von Mario Bock“*).
+- **Web-Anwendung / Online-Dienst:** Sichtbarer, gut lesbarer Hinweis direkt im Arbeitsbereich / Werkzeug-Panel neben der Ausführungs-Schaltfläche oder im Ergebnis-Dialog der jeweiligen Funktion, idealerweise mit Link zu `https://bewegtbild-bock.de`.
+- **Kommandozeilen-Tool (CLI) / Skript / Automatisierung:** Gut sichtbare Ausgabe des Urheberhinweises direkt in der Standardausgabe bei jeder Ausführung des Algorithmus.
+- **API / Backend-Dienst (ohne eigene UI):** Verpflichtende Weitergabe dieser Sichtbarkeits-Bedingung an die aufrufende Oberfläche bzw. sichtbare Anzeige in der Client-UI an der Ausführungsstelle sowie Ausweisung in der API-Dokumentation.
+
+**Empfohlener Standard-Hinweistext:**
+> `Farbkorrektur mit AutoLUT von Mario Bock (https://bewegtbild-bock.de)`
+> `Color correction with AutoLUT by Mario Bock (https://bewegtbild-bock.de)`
+
+**Nicht erlaubt** ist es, den Eindruck zu erwecken, dass Mario Bock das einbindende Fremdprodukt offiziell unterstützt, zertifiziert oder entwickelt hat, sofern keine gesonderte Vereinbarung besteht.
+
+### 4. Weiterentwicklungen, Änderungen & abgeleitete Werke (Share-Alike)
+Änderungen am Quellcode sowie Weiterentwicklungen, Verbesserungen oder abgeleitete Versionen des Algorithmus und der Modellgewichte sind erlaubt, **sofern**:
+- alle Änderungen deutlich als solche gekennzeichnet werden;
+- die **sichtbare Namensnennung von Mario Bock direkt am Ausführungsort** gemäß Abschnitt 3 für Endanwender vollständig und ungeschmälert erhalten bleibt (zusätzlich zum Namen des Weiterentwicklers, z. B. *„Basiert auf AutoLUT von Mario Bock“* / *„Based on AutoLUT by Mario Bock“*); und
+- jede Weitergabe oder Veröffentlichung des weiterentwickelten Werks **zwingend unter genau dieser Lizenz (inkl. Abschnitt 3 und 4)** erfolgt.
+
+### 5. Weitergabe von Lizenz- und Drittanbieter-Hinweisen
+Bei jeder Weitergabe des Werks (allein oder eingebettet in ein eigenes Produkt) müssen beigefügt werden:
+1. eine vollständige Kopie dieser Lizenz;
+2. eine vollständige Kopie der Datei `THIRD_PARTY_NOTICES.txt` (insbesondere der Apache-2.0-Hinweise für die enthaltenen `DINOv2`-Komponenten).
+
+### 6. Wegfall der Rechte bei Verstoß
+Verstößt ein Nutzer gegen die Bedingungen dieser Lizenz — insbesondere durch Weglassen, Verstecken oder Unkenntlichmachen der sichtbaren Namensnennung am Ausführungsort nach Abschnitt 3 oder durch Verletzung von Abschnitt 4 — erlöschen die eingeräumten Nutzungsrechte automatisch, sofern der Verstoß nicht unverzüglich (spätestens innerhalb von 14 Tagen nach Kenntnis oder Hinweis) vollständig behoben wird.
+
+### 7. Gewährleistungsausschluss & Haftung
+Das Werk wird „wie besehen“ (*as is*) ohne ausdrückliche oder stillschweigende Gewährleistung bereitgestellt (insbesondere ohne Garantie für eine bestimmte künstlerische Wirkung oder Eignung für einen bestimmten Zweck). Soweit gesetzlich zulässig, haftet Mario Bock nicht für direkte oder indirekte Schäden aus der Nutzung oder Unmöglichkeit der Nutzung des Werks; unberührt bleiben gesetzlich zwingende Haftungstatbestände (z. B. Vorsatz, grobe Fahrlässigkeit sowie Verletzung von Leben, Körper oder Gesundheit).

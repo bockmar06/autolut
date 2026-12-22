@@ -1,0 +1,17 @@
+# Model weights are distributed via GitHub Releases (v4.0.0)
+models/*.onnx
+models/*.pt
+models/*.mlpackage/
+models/*.mlmodelc/
+models/SHA256SUMS.txt
+
+# Outputs & local environments
+output/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+._*
+*.cube

@@ -1,0 +1,76 @@
+AutoLUT — Third-Party Notices and License Attributions
+======================================================
+
+This distribution of AutoLUT contains or relies upon the following third-party
+open-source components and public-domain data sources. Their respective license
+terms apply to those components and remain unaffected by the AutoLUT license.
+
+-------------------------------------------------------------------------------
+1. Meta AI — DINOv2 Pretrained Vision Transformer Backbones (Apache-2.0)
+-------------------------------------------------------------------------------
+Component : DINOv2-Small (vit_small_patch14_dinov2.lvd142m)
+            DINOv2-Base  (vit_base_patch14_dinov2.lvd142m)
+Copyright : Copyright (c) Meta Platforms, Inc. and affiliates.
+License   : Apache License, Version 2.0
+Source    : https://github.com/facebookresearch/dinov2
+Usage     : Pretrained semantic feature extractor fine-tuned inside the AutoLUT
+            ONNX / CoreML / PyTorch model weights.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this component except in compliance with the License.
+You may obtain a copy of the License at:
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+-------------------------------------------------------------------------------
+2. timm — PyTorch Image Models (Apache-2.0)
+-------------------------------------------------------------------------------
+Component : timm (model definition & weight loader for DINOv2)
+Copyright : Copyright 2019 Ross Wightman and contributors
+License   : Apache License, Version 2.0
+Source    : https://github.com/huggingface/pytorch-image-models
+Usage     : Model architecture definition during training and optional CoreML
+            export (not required for default ONNX Runtime inference).
+
+-------------------------------------------------------------------------------
+3. Runtime Dependencies (Installed Separately via requirements_mac.txt)
+-------------------------------------------------------------------------------
+- ONNX Runtime
+  Copyright (c) Microsoft Corporation.
+  License: MIT License (https://github.com/microsoft/onnxruntime)
+
+- OpenCV (opencv-python-headless)
+  Copyright (c) OpenCV team and contributors.
+  License: Apache License, Version 2.0 (https://opencv.org/license/)
+
+- NumPy
+  Copyright (c) NumPy Developers.
+  License: BSD-3-Clause License (https://numpy.org/doc/stable/license.html)
+
+-------------------------------------------------------------------------------
+4. Training Data Provenance (100% CC0 1.0 Universal Public Domain)
+-------------------------------------------------------------------------------
+No raw training photographs are redistributed in this package. All 19,579
+curated training and evaluation photographs used to train AutoLUT were sourced
+exclusively under the CC0 1.0 Universal (Public Domain Dedication) license:
+  - Spawning/megalith-cc0 (CC0 1.0 Universal)
+  - KoalaAI/StockImages-CC0 (CC0 1.0 Universal)
+  - Wikimedia Commons Quality & Featured Pictures explicitly marked CC0 1.0
+
+Non-commercial or restricted datasets (such as MIT-Adobe FiveK, RAISE, or
+Unsplash) and non-Apache vision backbones (such as DINOv3) were explicitly
+excluded.
+
+-------------------------------------------------------------------------------
+5. Offline Data-Curation Tools (NOT Included / NOT Distributed)
+-------------------------------------------------------------------------------
+The following permissive open-source models were used strictly offline during
+dataset preparation (filtering solo portraits and generating training masks)
+and are NOT part of AutoLUT's runtime or model weights:
+  - OpenCV YuNet FaceDetectorYN (MIT License)
+  - torchvision DeepLabV3-ResNet50 (BSD-3-Clause License)
