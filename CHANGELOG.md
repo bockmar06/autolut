@@ -5,4 +5,4 @@
 - Released **Dual-Scale Ensemble** checkpoints (`Base` + `Small`) as FP16 ONNX, FP32 ONNX, and PyTorch `.pt` weights via GitHub Releases.
 - Added RGBA transparency-aware statistics and **Dual-Pass** foreground/background layer grading (`--dual-pass --mask`).
 - Added Apple Silicon ONNX Runtime (`run_autolut_mac.py`) and optional CoreML conversion (`export_coreml_mac.py`).
-- Published technical whitepaper (`WHITEPAPER.md`), Mac quick-start guide (`KURZANLEITUNG_MAC.md`), and AutoLUT Visible Attribution License v1.0 (`LICENSE`, Share-Alike).
+- Published technical whitepaper (`WHITEPAPER.md`), Mac quick-start guide (`KURZANLEITUNG_MAC.md`), and **Apache License 2.0 + Section 4(d) Prominent UI Attribution** (`LICENSE`, `NOTICE`: `AI Color Correction by Mario Bock`).

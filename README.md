@@ -9,7 +9,7 @@
   <a href="https://github.com/bockmar06/autolut/releases/tag/v4.0.0"><img alt="Release v4.0.0" src="https://img.shields.io/badge/Release-v4.0.0-2563eb"></a>
   <a href="WHITEPAPER.md"><img alt="Whitepaper" src="https://img.shields.io/badge/Docs-Whitepaper-0f172a"></a>
   <a href="https://github.com/bockmar06/nuthead-ai-for-pictures"><img alt="Production App" src="https://img.shields.io/badge/App-Nuthead%20AI%20for%20Pictures-0ea5e9"></a>
-  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Visible%20Attribution%20v1.0-16a34a"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-Apache--2.0%20%2B%20Attribution-16a34a"></a>
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@
 
 > **Part of a complete Color Correction ecosystem by Mario Bock:**
 > - **This repository (`autolut`)** provides the standalone ML **Color Correction model** (`DINOv2 Base + Small` ensemble predicting `1D + 3D` `65³` `.cube` LUTs for neutral, balanced colors).
-> - **[Nuthead AI for Pictures](https://github.com/bockmar06/nuthead-ai-for-pictures)** ([Product Page](https://bewegtbild-bock.de/nuthead-ai-pictures/)) is the complete macOS RAW desktop workflow using AutoLUT v4 as its final color correction layer — adding 2-stage culling, horizon leveling, RAW basis preparation, Apple Vision soft layer matting, sensor-aware pre-LUT denoising, and real monochrome luminance grain return.
+> - **[Nuthead AI for Pictures](https://github.com/bockmar06/nuthead-ai-for-pictures)** ([Product Page](https://bewegtbild-bock.de/nuthead-ai-pictures/)) is the complete macOS RAW desktop workflow using AutoLUT v4 as its final color correction layer — adding 2-stage culling, horizon leveling, RAW basis preparation, Apple Vision soft layer matting, sensor-aware pre-LUT denoising, and original monochrome luminance detail recovery (no synthetic grain).
 > - **[Nuthead AI](https://github.com/bockmar06/nuthead-ai)** ([Product Page](https://bewegtbild-bock.de/nuthead-ai/)) integrates the same Photo Color Correction engine alongside video rough cuts, B-roll sync, a Final Cut Pro Color Correction Beta, and a local 61-tool MCP server.
 
 ---
@@ -132,14 +132,12 @@ See **[KURZANLEITUNG_MAC.md](KURZANLEITUNG_MAC.md)** for the full German macOS g
 
 ## License & Mandatory Visible Attribution
 
-AutoLUT v4 is released under the **[AutoLUT Visible Attribution License v1.0 (`LICENSE`, Share-Alike)](LICENSE)**.
+AutoLUT v4 is released under the standard **[Apache License, Version 2.0 (`LICENSE`)](LICENSE)** with a **Section 4(d) Prominent UI Attribution Notice (`NOTICE`)**.
 
-- **Private & commercial use allowed** — including embedding in commercial desktop apps, plugins, web tools, and production pipelines. Generated `.cube` LUTs and corrected images belong 100% to the user.
-- **Derivatives allowed (Share-Alike)** — modifications and derivative models must carry the same license and preserve attribution.
-- **Mandatory visible attribution at the execution point:** Any UI, plugin, web service, or CLI running AutoLUT must visibly display where the user triggers color correction:
+- **Private & commercial use allowed** — including embedding, modification, fine-tuning, and redistribution in commercial desktop apps, plugins, web tools, and production pipelines. Generated `.cube` LUTs and corrected images belong 100% to the user.
+- **Mandatory visible attribution at the execution point:** Any UI, plugin, web service, or CLI executing AutoLUT (or derivatives built on it) must visibly display where the user triggers color correction:
 
-  > `Color correction with AutoLUT by Mario Bock (https://bewegtbild-bock.de)`  
-  > *(German: `Farbkorrektur mit AutoLUT von Mario Bock (https://bewegtbild-bock.de)`)*
+  > `AI Color Correction by Mario Bock`
 
 Third-party notices (Apache-2.0 for `DINOv2` and `timm`) are documented in **[THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt)**.
 

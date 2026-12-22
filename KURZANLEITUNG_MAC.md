@@ -121,6 +121,6 @@ Für den vollständigen lokalen RAW-Workflow (Aussortierung, Horizont-Ausrichtun
 ## 7. Lizenz & kommerzielle Nutzung
 
 - **Trainingsdaten:** Ausschließlich **CC0 1.0 Universal** (Public Domain).
-- **Lizenz:** AutoLUT Sichtbare-Namensnennung-Lizenz v1.0 (`LICENSE`, Share-Alike) — private & kommerzielle Nutzung erlaubt; sichtbare Nennung direkt am Ausführungsort erforderlich: `Farbkorrektur mit AutoLUT von Mario Bock (https://bewegtbild-bock.de)`.
+- **Lizenz:** **Apache License 2.0** (`LICENSE`) mit sichtbarem Namensnennungs-Zusatz nach Abschnitt 4(d) (`NOTICE`) — private & kommerzielle Nutzung sowie Weiterentwicklung erlaubt; sichtbare Nennung direkt am Ausführungsort erforderlich: `AI Color Correction by Mario Bock`.
 - **Drittanbieter-Hinweise:** `THIRD_PARTY_NOTICES.txt` (Apache-2.0 für `DINOv2` und `timm`).
 - **Technisches Whitepaper:** `WHITEPAPER.md`.

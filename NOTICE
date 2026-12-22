@@ -1,0 +1,15 @@
+AutoLUT v4 — Automatic Neutral Color Correction Model
+Copyright (c) 2026 Mario Bock (https://bewegtbild-bock.de)
+Licensed under the Apache License, Version 2.0 (see LICENSE)
+Repository: https://github.com/bockmar06/autolut
+Production App: https://github.com/bockmar06/nuthead-ai-for-pictures
+Full Suite: https://bewegtbild-bock.de/nuthead-ai/
+
+PROMINENT USER-INTERFACE ATTRIBUTION NOTICE (Apache-2.0 Section 4(d)):
+Any graphical or interactive application, plugin, web service, or derivative
+incorporating or executing AutoLUT may be used commercially, and MUST display a
+clear, legible, unobscured credit directly inside the UI view where the user
+enables, configures, or triggers the color correction:
+
+  AI Color Correction by Mario Bock
+  (https://github.com/bockmar06/autolut)
